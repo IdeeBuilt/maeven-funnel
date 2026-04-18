@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAEVEN — Start Your Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --obsidian: #1A1814;
+    --warm-sand: #C9A87C;
+    --sage: #7A8C75;
+    --stone: #D4CEBC;
+    --rust: #9C5A3C;
+    --linen: #E8E0D0;
+    --linen-light: #F5F1EB;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--obsidian);
+    color: var(--linen);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Progress Bar ── */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 3px; background: rgba(201,168,124,0.15);
+    z-index: 100;
+  }
+  .progress-fill {
+    height: 100%; background: var(--warm-sand);
+    transition: width 0.5s ease;
+    width: 25%;
+  }
+
+  /* ── Top Brand Bar ── */
+  .brand-bar {
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .brand-bar .logo {
+    font-family: 'Lora', serif;
+    font-size: 1.8rem; letter-spacing: 0.25em;
+    color: var(--linen);
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .brand-bar .logo-icon {
+    width: 38px; height: 38px;
+    border: 1.5px solid var(--warm-sand);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-bar .logo-icon::before {
+    content: ''; width: 10px; height: 10px;
+    border: 1.5px solid var(--warm-sand);
+    border-radius: 50%;
+  }
+  .step-indicator {
+    position: absolute; right: 2rem;
+    font-size: 0.6rem; letter-spacing: 0.2em;
+    color: var(--stone); text-transform: uppercase;
+  }
+
+  /* ── Funnel Container ── */
+  .funnel-container {
+    max-width: 900px; margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+    min-height: calc(100vh - 80px);
+    display: flex; flex-direction: column;
+    justify-content: center;
+  }
+
+  /* ── Steps ── */
+  .step { display: none; animation: fadeStep 0.5s ease; }
+  .step.active { display: block; }
+  @keyframes fadeStep {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Step Header ── */
+  .step-eyebrow {
+    font-size: 0.85rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 0.8rem; font-weight: 500;
+  }
+  .step-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--linen); line-height: 1.3;
+    margin-bottom: 0.8rem;
+  }
+  .step-subtitle {
+    font-size: 0.88rem; color: var(--stone);
+    font-weight: 300; line-height: 1.6;
+    margin-bottom: 2.5rem; max-width: 500px;
+  }
+
+  /* ── Step 1: Service Cards ── */
+  .service-options {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .service-option {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,124,0.12);
+    border-radius: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    position: relative;
+  }
+  .service-option:hover {
+    border-color: var(--warm-sand);
+    transform: translateY(-4px);
+  }
+  .service-option.selected {
+    border-color: var(--warm-sand);
+    box-shadow: 0 0 0 1px var(--warm-sand);
+  }
+  .service-option .option-img {
+    width: 100%; height: 180px;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.7);
+    transition: filter 0.4s ease;
+  }
+  .service-option:hover .option-img,
+  .service-option.selected .option-img { filter: brightness(0.85); }
+  .service-option .option-body {
+    padding: 1.5rem;
+  }
+  .service-option h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem; color: var(--linen);
+    margin-bottom: 0.4rem;
+  }
+  .service-option p {
+    font-size: 0.72rem; color: var(--stone);
+    line-height: 1.6; font-weight: 300;
+  }
+  .option-check {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--warm-sand); color: var(--obsidian);
+    display: none; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .service-option.selected .option-check { display: flex; }
+
+  /* ── Step 2: Quiz Options ── */
+  .quiz-section {
+    margin-bottom: 2.5rem;
+  }
+  .quiz-label {
+    font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--warm-sand);
+    margin-bottom: 1rem; display: block;
+  }
+  .quiz-options {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+  .quiz-option {
+    padding: 1rem 1.2rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,124,0.12);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .quiz-option:hover { border-color: rgba(201,168,124,0.4); }
+  .quiz-option.selected {
+    border-color: var(--warm-sand);
+    background: rgba(201,168,124,0.06);
+  }
+  .quiz-option .radio {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 1.5px solid var(--stone);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .quiz-option.selected .radio {
+    border-color: var(--warm-sand);
+  }
+  .quiz-option.selected .radio::after {
+    content: ''; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--warm-sand);
+  }
+  .quiz-option span {
+    font-size: 0.82rem; color: var(--linen); font-weight: 400;
+  }
+
+  /* ── Step 3: Contact Form ── */
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    max-width: 500px;
+  }
+  .form-group {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .form-group label {
+    font-size: 0.6rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--warm-sand);
+  }
+  .form-group input,
+  .form-group textarea {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem; padding: 0.9rem 1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,124,0.15);
+    color: var(--linen); border-radius: 2px;
+    outline: none; transition: border-color 0.3s ease;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--warm-sand); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #6b6560; font-weight: 300; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  /* ── Step 4: Thank You ── */
+  .thankyou { text-align: center; }
+  .thankyou-check {
+    width: 80px; height: 80px; border-radius: 50%;
+    border: 2px solid var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2rem; color: var(--sage);
+    font-size: 2rem;
+    animation: scaleIn 0.5s ease;
+  }
+  @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+  .thankyou .step-title { margin: 0 auto 0.8rem; }
+  .thankyou .step-subtitle { margin: 0 auto 2.5rem; text-align: center; max-width: 450px; }
+  .thankyou-steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+  .thankyou-step {
+    text-align: center; padding: 1.5rem 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,124,0.1);
+    border-radius: 2px;
+  }
+  .thankyou-step .ts-num {
+    font-family: 'Lora', serif;
+    font-size: 1.4rem; color: var(--warm-sand);
+    margin-bottom: 0.5rem;
+  }
+  .thankyou-step p {
+    font-size: 0.72rem; color: var(--stone); font-weight: 300; line-height: 1.5;
+  }
+
+  /* ── Buttons ── */
+  .btn-next {
+    display: inline-block; padding: 1rem 2.5rem;
+    background: var(--warm-sand); color: var(--obsidian);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 500;
+    border: 1px solid var(--warm-sand);
+    cursor: pointer; transition: all 0.3s ease;
+    margin-top: 2rem;
+  }
+  .btn-next:hover { background: transparent; color: var(--warm-sand); }
+  .btn-next:disabled {
+    opacity: 0.3; cursor: not-allowed;
+  }
+  .btn-next:disabled:hover { background: var(--warm-sand); color: var(--obsidian); }
+  .btn-back {
+    display: inline-block; padding: 1rem 2rem;
+    background: none; border: 1px solid rgba(201,168,124,0.3);
+    color: var(--stone); font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; cursor: pointer;
+    transition: all 0.3s ease; margin-top: 2rem; margin-right: 0.8rem;
+  }
+  .btn-back:hover { border-color: var(--warm-sand); color: var(--warm-sand); }
+  .btn-row { display: flex; align-items: center; flex-wrap: wrap; }
+
+  .btn-home {
+    display: inline-block; padding: 0.8rem 2rem;
+    border: 1px solid rgba(201,168,124,0.3);
+    color: var(--stone); font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .btn-home:hover { border-color: var(--warm-sand); color: var(--warm-sand); }
+
+  /* ── Trust Bar ── */
+  .trust-bar {
+    margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid rgba(201,168,124,0.08);
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .trust-item .trust-icon {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,168,124,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--warm-sand); font-size: 0.75rem;
+  }
+  .trust-item span {
+    font-size: 0.68rem; color: #7a756f; font-weight: 300;
+  }
+
+  /* ── Footer ── */
+  .funnel-footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid rgba(201,168,124,0.06);
+  }
+  .funnel-footer span {
+    font-size: 0.6rem; color: #4a4540;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .funnel-container { padding: 1.5rem 1.5rem 3rem; }
+    .service-options { grid-template-columns: 1fr; }
+    .service-option .option-img { height: 150px; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .thankyou-steps { grid-template-columns: 1fr; }
+    .trust-bar { flex-direction: column; gap: 1.2rem; }
+    .step-indicator { display: none; }
+    .brand-bar { padding: 1.2rem 1.5rem; }
+    .btn-row { flex-direction: column; }
+    .btn-back, .btn-next { width: 100%; text-align: center; margin-right: 0; }
+    .btn-next { order: -1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- Brand Bar -->
+<div class="brand-bar">
+  <div class="logo">
+    <div class="logo-icon"></div>
+    MAEVEN
+  </div>
+  <div class="step-indicator" id="stepIndicator">Step 1 of 4</div>
+</div>
+
+<!-- Funnel Container -->
+<div class="funnel-container">
+
+  <!-- Step 1: Choose Service -->
+  <div class="step active" id="step1">
+    <p class="step-eyebrow">Let's Begin</p>
+    <h1 class="step-title">What kind of space<br>are you dreaming of?</h1>
+    <p class="step-subtitle">Select the service that best matches your project. Don't worry, we can always adjust later.</p>
+
+    <div class="service-options">
+      <div class="service-option" data-value="Interior Design">
+        <div class="option-check">&#10003;</div>
+        <img class="option-img" src="images/interior.jpg" alt="Interior Design">
+        <div class="option-body">
+          <h3>Interior Design</h3>
+          <p>Full-service design from concept to styling. We create spaces that reflect who you are.</p>
+        </div>
+      </div>
+      <div class="service-option" data-value="Custom Furniture">
+        <div class="option-check">&#10003;</div>
+        <img class="option-img" src="images/furniture.jpg" alt="Custom Furniture">
+        <div class="option-body">
+          <h3>Custom Furniture</h3>
+          <p>Bespoke pieces built to your specifications. Solid wood, honest joinery, timeless craft.</p>
+        </div>
+      </div>
+      <div class="service-option" data-value="Renovation">
+        <div class="option-check">&#10003;</div>
+        <img class="option-img" src="images/renovation.jpg" alt="Renovation">
+        <div class="option-body">
+          <h3>Renovation</h3>
+          <p>Thoughtful renovations that respect your space while reimagining its full potential.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-next" id="btn1" disabled>Continue</button>
+
+    <div class="trust-bar">
+      <div class="trust-item">
+        <div class="trust-icon">&#9734;</div>
+        <span>12+ Years of Craft</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">&#9825;</div>
+        <span>200+ Happy Clients</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">&#10003;</div>
+        <span>Free Consultation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Project Details -->
+  <div class="step" id="step2">
+    <p class="step-eyebrow">Project Details</p>
+    <h1 class="step-title">Tell us a bit more<br>about your project.</h1>
+    <p class="step-subtitle">This helps us prepare the right team and resources for your consultation.</p>
+
+    <div class="quiz-section">
+      <label class="quiz-label">What's your estimated budget?</label>
+      <div class="quiz-options" data-group="budget">
+        <div class="quiz-option" data-value="Under $10,000">
+          <div class="radio"></div>
+          <span>Under $10,000</span>
+        </div>
+        <div class="quiz-option" data-value="$10,000 - $25,000">
+          <div class="radio"></div>
+          <span>$10,000 &ndash; $25,000</span>
+        </div>
+        <div class="quiz-option" data-value="$25,000 - $50,000">
+          <div class="radio"></div>
+          <span>$25,000 &ndash; $50,000</span>
+        </div>
+        <div class="quiz-option" data-value="$50,000+">
+          <div class="radio"></div>
+          <span>$50,000+</span>
+        </div>
+        <div class="quiz-option custom-budget-option" data-value="custom">
+          <div class="radio"></div>
+          <span>Custom amount</span>
+        </div>
+      </div>
+      <input type="text" class="custom-budget-input" id="customBudgetInput" placeholder="Enter your budget (e.g. $15,000)" style="display:none; margin-top:0.8rem; font-family:'Poppins',sans-serif; font-size:0.88rem; padding:0.9rem 1rem; background:rgba(255,255,255,0.04); border:1px solid rgba(201,168,124,0.15); color:var(--linen); border-radius:2px; outline:none; width:100%; transition:border-color 0.3s ease;">
+    </div>
+
+    <div class="quiz-section">
+      <label class="quiz-label">When are you looking to start?</label>
+      <div class="quiz-options" data-group="timeline">
+        <div class="quiz-option" data-value="As soon as possible">
+          <div class="radio"></div>
+          <span>As soon as possible</span>
+        </div>
+        <div class="quiz-option" data-value="1 - 3 months">
+          <div class="radio"></div>
+          <span>1 &ndash; 3 months</span>
+        </div>
+        <div class="quiz-option" data-value="3 - 6 months">
+          <div class="radio"></div>
+          <span>3 &ndash; 6 months</span>
+        </div>
+        <div class="quiz-option" data-value="Flexible">
+          <div class="radio"></div>
+          <span>I'm flexible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-section">
+      <label class="quiz-label">What's your style preference?</label>
+      <div class="quiz-options" data-group="style">
+        <div class="quiz-option" data-value="Modern Minimalist">
+          <div class="radio"></div>
+          <span>Modern Minimalist</span>
+        </div>
+        <div class="quiz-option" data-value="Warm & Natural">
+          <div class="radio"></div>
+          <span>Warm & Natural</span>
+        </div>
+        <div class="quiz-option" data-value="Classic & Timeless">
+          <div class="radio"></div>
+          <span>Classic & Timeless</span>
+        </div>
+        <div class="quiz-option" data-value="Not sure yet">
+          <div class="radio"></div>
+          <span>Not sure yet</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goToStep(1)">Back</button>
+      <button class="btn-next" id="btn2" disabled>Continue</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Contact Info -->
+  <div class="step" id="step3">
+    <p class="step-eyebrow">Almost There</p>
+    <h1 class="step-title">Where should we<br>send your consultation?</h1>
+    <p class="step-subtitle">We'll reach out within 24 hours to schedule a time that works for you.</p>
+
+    <div class="contact-form">
+      <div class="form-group">
+        <label for="funnelName">Full Name</label>
+        <input type="text" id="funnelName" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label for="funnelEmail">Email Address</label>
+        <input type="email" id="funnelEmail" placeholder="you@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="funnelPhone">Phone Number</label>
+        <input type="tel" id="funnelPhone" placeholder="+1 (555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label for="funnelMessage">Tell us about your vision</label>
+        <textarea id="funnelMessage" placeholder="Describe your space, inspiration, or anything you'd like us to know..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goToStep(2)">Back</button>
+      <button class="btn-next" id="btn3">Get My Free Consultation</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Thank You -->
+  <div class="step" id="step4">
+    <div class="thankyou">
+      <div class="thankyou-check">&#10003;</div>
+      <p class="step-eyebrow">You're In</p>
+      <h1 class="step-title">Thank you,<br><span id="thankName">friend</span>.</h1>
+      <p class="step-subtitle">Your consultation request has been received. Our design team will review your project details and reach out within 24 hours.</p>
+
+      <div class="thankyou-steps">
+        <div class="thankyou-step">
+          <div class="ts-num">1</div>
+          <p>We review your project details</p>
+        </div>
+        <div class="thankyou-step">
+          <div class="ts-num">2</div>
+          <p>A designer calls to discuss your vision</p>
+        </div>
+        <div class="thankyou-step">
+          <div class="ts-num">3</div>
+          <p>We schedule an in-home visit</p>
+        </div>
+      </div>
+
+      <a href="index.html" class="btn-home">Back to Home</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="funnel-footer">
+  <span>&copy; 2025 Maeven Home & Living. All rights reserved.</span>
+</div>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 4;
+  const selections = { service: '', budget: '', timeline: '', style: '' };
+
+  function goToStep(n) {
+    document.getElementById('step' + currentStep).classList.remove('active');
+    currentStep = n;
+    document.getElementById('step' + currentStep).classList.add('active');
+    document.getElementById('progressFill').style.width = (currentStep / totalSteps * 100) + '%';
+    document.getElementById('stepIndicator').textContent = 'Step ' + currentStep + ' of ' + totalSteps;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Step 1: Service selection
+  document.querySelectorAll('.service-option').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.service-option').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selections.service = card.dataset.value;
+      document.getElementById('btn1').disabled = false;
+    });
+  });
+
+  document.getElementById('btn1').addEventListener('click', () => {
+    if (selections.service) goToStep(2);
+  });
+
+  // Step 2: Quiz selections
+  document.querySelectorAll('.quiz-options').forEach(group => {
+    const groupName = group.dataset.group;
+    group.querySelectorAll('.quiz-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        group.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        // Handle custom budget
+        const customInput = document.getElementById('customBudgetInput');
+        if (groupName === 'budget' && opt.dataset.value === 'custom') {
+          customInput.style.display = 'block';
+          customInput.focus();
+          selections.budget = customInput.value || 'Custom';
+        } else if (groupName === 'budget') {
+          customInput.style.display = 'none';
+          selections.budget = opt.dataset.value;
+        } else {
+          selections[groupName] = opt.dataset.value;
+        }
+        // Enable next if all 3 answered
+        if (selections.budget && selections.timeline && selections.style) {
+          document.getElementById('btn2').disabled = false;
+        }
+      });
+    });
+  });
+
+  document.getElementById('customBudgetInput').addEventListener('input', (e) => {
+    selections.budget = e.target.value || 'Custom';
+    if (selections.budget && selections.timeline && selections.style) {
+      document.getElementById('btn2').disabled = false;
+    }
+  });
+
+  document.getElementById('btn2').addEventListener('click', () => {
+    if (selections.budget && selections.timeline && selections.style) goToStep(3);
+  });
+
+  // Step 3: Submit
+  document.getElementById('btn3').addEventListener('click', () => {
+    const name = document.getElementById('funnelName').value.trim();
+    const email = document.getElementById('funnelEmail').value.trim();
+    const phone = document.getElementById('funnelPhone').value.trim();
+    const message = document.getElementById('funnelMessage').value.trim();
+
+    if (!name || !email) {
+      alert('Please enter your name and email.');
+      return;
+    }
+
+    const btn = document.getElementById('btn3');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('phone', phone);
+    formData.append('service', selections.service);
+    formData.append('budget', selections.budget);
+    formData.append('timeline', selections.timeline);
+    formData.append('message', 'Style: ' + selections.style + ' | ' + message);
+
+    fetch('https://script.google.com/macros/s/AKfycbzhgqgR1NNWX4fJ6WVBdy7vMPy_BYiWmRkLCis5m-EaKqOYE9XQ89DJRn0vPIY3E6xxHA/exec', {
+      method: 'POST',
+      body: formData
+    })
+    .then(() => {
+      document.getElementById('thankName').textContent = name.split(' ')[0];
+      goToStep(4);
+    })
+    .catch(() => {
+      document.getElementById('thankName').textContent = name.split(' ')[0];
+      goToStep(4);
+    });
+  });
+</script>
+</body>
+</html>
